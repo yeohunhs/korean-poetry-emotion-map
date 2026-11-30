@@ -34,6 +34,8 @@ button.b{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px
 .lexrow{display:flex;gap:6px;align-items:center;margin:8px 0}.lexrow select{width:140px;flex:none}.lexrow input{flex:1}.lexrow button{flex:none;margin:0}
 canvas{max-width:100%}svg{max-width:100%;height:auto}
 footer{padding:16px;font-size:12px;color:var(--mut);text-align:center}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1d2433;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body>
 <header><h1>시심 지도 <small style="font-size:13px;font-weight:400">詩心地圖</small></h1><p>감성컴퓨팅 · 한국 근대시 15편의 정서를 사전과 해석으로 읽는 대시보드</p></header>
 <nav id="nav"></nav>
@@ -327,7 +329,7 @@ const cos=(a,b)=>{let d=0,x=0,y=0;a.forEach((v,i)=>{d+=v*b[i];x+=v*v;y+=b[i]*b[i
 const rank=v=>E.map((e,i)=>i).sort((a,b)=>v[b]-v[a]);
 const pct=x=>Math.round(x*100);
 function hl(t){let o='',l=0;t.replace(RE,(m,off)=>{if(!m)return m;o+=esc(t.slice(l,off))+`<mark style="--c:${E[IDX[MAP[m]]].color}">${esc(m)}</mark>`;l=off+m.length;return m});return o+esc(t.slice(l))}
-function sel(p){cur=p;render();scrollTo({top:0,behavior:'smooth'})}
+function sel(p){cur=p;render();scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function nav(){$('#nav').innerHTML=P.map(p=>{const v=comb(p),d=rank(v)[0];return`<button data-i="${p.id}" class="${cur.id===p.id?'on':''}"><i style="background:${E[d].color}"></i>${p.title} · ${p.poet}</button>`}).join('');
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>sel(P.find(p=>p.id===b.dataset.i)))}
 function render(){nav();const p=cur,a=an(p),v=comb(p),o=rank(v),d1=o[0],d2=o[1];
